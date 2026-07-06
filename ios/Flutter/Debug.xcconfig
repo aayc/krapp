@@ -1,0 +1,5 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+// Secrets (Google Maps key) generated from the repo-root .env by
+// tool/gen_ios_secrets.sh. Optional include so a fresh clone still builds.
+#include? "Secrets.xcconfig"

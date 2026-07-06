@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Firebase Storage security rules for Krapp.
+//
+// Only review images are allowed, under review_images/{restroomId}/{reviewId}/.
+// Uploads require a signed-in user and must be reasonably-sized images.
+// Reads are open because images are shown publicly in the app via their
+// download URLs (which already carry an access token).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /review_images/{restroomId}/{reviewId}/{imageId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Deny everything else by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
